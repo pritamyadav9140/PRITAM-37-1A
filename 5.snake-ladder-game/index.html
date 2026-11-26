@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Play a two-player game of Snakes and Ladders."
+    />
+    <title>Snakes &amp; Ladders</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="page-header">
+        <p class="eyebrow">A game for two</p>
+        <h1>Snakes <span>&amp;</span> Ladders</h1>
+        <p class="subtitle">Roll the dice, climb the ladders, and watch out for snakes.</p>
+      </header>
+
+      <div class="game-layout">
+        <section class="board-panel" aria-label="Game board">
+          <div class="board-heading">
+            <div>
+              <p class="section-label">The board</p>
+              <h2>Race to 100</h2>
+            </div>
+            <span class="board-badge">100 squares</span>
+          </div>
+          <div class="board-shell">
+            <div
+              class="board"
+              id="board"
+              role="grid"
+              aria-label="Snakes and Ladders board, squares 1 through 100"
+              aria-rowcount="10"
+              aria-colcount="10"
+            ></div>
+          </div>
+          <div class="legend" aria-label="Board legend">
+            <span><span class="legend-icon ladder-icon" aria-hidden="true">↗</span> Ladder: climb up</span>
+            <span><span class="legend-icon snake-icon" aria-hidden="true">↘</span> Snake: slide down</span>
+          </div>
+        </section>
+
+        <aside class="game-sidebar" aria-label="Game controls and players">
+          <section class="control-panel" aria-label="Dice and game controls">
+            <p class="section-label">Your turn</p>
+            <div class="dice-area">
+              <div class="dice" id="dice" aria-label="Dice has not been rolled">–</div>
+              <p class="turn-message" id="status" role="status" aria-live="polite">
+                Player 1 rolls first. Good luck!
+              </p>
+            </div>
+            <button class="roll-button" id="roll-button" type="button">Roll dice</button>
+            <button class="reset-button" id="reset-button" type="button">New game</button>
+          </section>
+
+          <section class="players-panel" aria-label="Player positions">
+            <p class="section-label">Players</p>
+            <div class="player-card is-active" id="player-card-0">
+              <span class="player-token player-token--coral" aria-hidden="true">1</span>
+              <div class="player-info">
+                <h3>Player 1</h3>
+                <p id="player-position-0">Start</p>
+              </div>
+              <span class="turn-indicator" aria-hidden="true">Playing</span>
+            </div>
+            <div class="player-card" id="player-card-1">
+              <span class="player-token player-token--blue" aria-hidden="true">2</span>
+              <div class="player-info">
+                <h3>Player 2</h3>
+                <p id="player-position-1">Start</p>
+              </div>
+              <span class="turn-indicator" aria-hidden="true">Playing</span>
+            </div>
+          </section>
+
+          <section class="rules-panel" aria-label="How to play">
+            <p class="section-label">How to play</p>
+            <ul>
+              <li>Take turns rolling the dice.</li>
+              <li>Land on a ladder to climb; land on a snake to slide.</li>
+              <li>Roll the exact number to reach square 100 and win.</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,132 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #172033;
+  background: #f3f6fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 280px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: min(100%, 520px);
+  padding: 36px 32px 30px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 20px;
+  box-shadow: 0 16px 48px rgb(34 51 84 / 9%);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #52627a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 6vw, 2.2rem);
+  letter-spacing: -0.04em;
+}
+
+.intro {
+  max-width: 360px;
+  margin: 12px auto 0;
+  color: #59677c;
+  line-height: 1.6;
+}
+
+.drawing {
+  margin: 28px 0 22px;
+}
+
+.circles {
+  display: block;
+  width: min(100%, 80px);
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.circle {
+  fill: none;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.circle--outer {
+  stroke: #f08a32;
+}
+
+.circle--middle {
+  stroke: #4b78e6;
+}
+
+.circle--inner {
+  stroke: #24a47a;
+}
+
+figcaption {
+  margin-top: 12px;
+  color: #718096;
+  font-size: 0.9rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 20px;
+  margin: 0;
+  padding: 18px 0 0;
+  border-top: 1px solid #edf0f5;
+  list-style: none;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #344158;
+  font-size: 0.92rem;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.swatch--inner {
+  background: #24a47a;
+}
+
+.swatch--middle {
+  background: #4b78e6;
+}
+
+.swatch--outer {
+  background: #f08a32;
+}
+
+@media (max-width: 420px) {
+  .card {
+    padding: 30px 20px 24px;
+  }
+}

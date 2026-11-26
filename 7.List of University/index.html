@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Search universities by country and browse their websites and state or province."
+    />
+    <title>University Finder</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="page-header">
+        <p class="eyebrow">Explore higher education</p>
+        <h1>Find a <span>university</span></h1>
+        <p class="subtitle">
+          Search by country to discover universities, their websites, and where they’re located.
+        </p>
+      </header>
+
+      <section class="search-panel" aria-label="Search universities">
+        <form class="search-form" id="search-form">
+          <label for="country-input">Country</label>
+          <div class="search-controls">
+            <input
+              id="country-input"
+              name="country"
+              type="text"
+              list="country-suggestions"
+              placeholder="For example, Canada"
+              autocomplete="off"
+              required
+              minlength="2"
+              maxlength="80"
+            />
+            <datalist id="country-suggestions">
+              <option value="Australia"></option>
+              <option value="Canada"></option>
+              <option value="France"></option>
+              <option value="Germany"></option>
+              <option value="India"></option>
+              <option value="Japan"></option>
+              <option value="United Kingdom"></option>
+              <option value="United States"></option>
+            </datalist>
+            <button class="search-button" id="search-button" type="submit">Search universities</button>
+          </div>
+          <p class="search-hint">Enter the country name in English. Results come from the Hipolabs Universities API.</p>
+        </form>
+      </section>
+
+      <p class="status-message" id="search-status" role="status" aria-live="polite">
+        Search a country to see its universities.
+      </p>
+
+      <section class="results-section" id="results-section" aria-labelledby="results-heading" hidden>
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">University directory</p>
+            <h2 id="results-heading">Search results</h2>
+          </div>
+          <span class="result-count" id="result-count"></span>
+        </div>
+        <div class="results-grid" id="results-grid"></div>
+        <p class="empty-state" id="empty-state" hidden>
+          No universities found for this country. Check the spelling and try again.
+        </p>
+        <button class="load-more-button" id="load-more-button" type="button" hidden>Load more</button>
+      </section>
+
+      <footer class="page-footer">
+        University data provided by the <a href="https://hipolabs.com/" target="_blank" rel="noopener noreferrer">Hipolabs Universities API</a>.
+      </footer>
+    </main>
+  </body>
+</html>

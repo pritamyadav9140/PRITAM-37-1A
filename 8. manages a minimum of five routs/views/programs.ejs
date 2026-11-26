@@ -1,0 +1,17 @@
+<%- include("partials/header", { title, activePage }) %>
+<section class="page-intro">
+  <p class="eyebrow">Find your starting point</p>
+  <h1>Programs for curious minds.</h1>
+  <p>Browse a few example areas of study and imagine where they could take you.</p>
+</section>
+<section class="program-grid program-grid--page" aria-label="Available programs">
+  <% programs.forEach((program) => { %>
+    <article class="program-card">
+      <span class="program-number"><%= program.icon %></span>
+      <p class="card-category"><%= program.category %></p>
+      <h2><%= program.name %></h2>
+      <p class="card-description"><%= program.description %></p>
+    </article>
+  <% }) %>
+</section>
+<%- include("partials/footer") %>

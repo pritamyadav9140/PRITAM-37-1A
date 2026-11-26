@@ -1,0 +1,37 @@
+<%- include("partials/header", { title, activePage }) %>
+<section class="page-intro">
+  <p class="eyebrow">Help us improve</p>
+  <h1>Share your feedback.</h1>
+  <p>Tell us what you think. Your rating and comments are checked on the server.</p>
+</section>
+<section class="form-card">
+  <% if (errors.length > 0) { %>
+    <div class="form-errors" role="alert">
+      <p>Please check the following:</p>
+      <ul>
+        <% errors.forEach((error) => { %><li><%= error %></li><% }) %>
+      </ul>
+    </div>
+  <% } %>
+  <form class="stacked-form" action="/feedback" method="post">
+    <label for="feedback-name">Your name</label>
+    <input id="feedback-name" name="name" type="text" required maxlength="100" value="<%= formData.name || '' %>" />
+
+    <label for="feedback-rating">How was your visit?</label>
+    <select id="feedback-rating" name="rating" required>
+      <option value="">Choose a rating</option>
+      <option value="5" <%= formData.rating === '5' ? 'selected' : '' %>>5 — Excellent</option>
+      <option value="4" <%= formData.rating === '4' ? 'selected' : '' %>>4 — Great</option>
+      <option value="3" <%= formData.rating === '3' ? 'selected' : '' %>>3 — Good</option>
+      <option value="2" <%= formData.rating === '2' ? 'selected' : '' %>>2 — Fair</option>
+      <option value="1" <%= formData.rating === '1' ? 'selected' : '' %>>1 — Needs work</option>
+    </select>
+
+    <label for="feedback-comments">Comments <span class="optional">(optional)</span></label>
+    <textarea id="feedback-comments" name="comments" rows="4" maxlength="1000"><%= formData.comments || '' %></textarea>
+
+    <button class="button-link" type="submit">Send feedback</button>
+  </form>
+  <p class="form-note">Demo form only: submissions are not stored.</p>
+</section>
+<%- include("partials/footer") %>

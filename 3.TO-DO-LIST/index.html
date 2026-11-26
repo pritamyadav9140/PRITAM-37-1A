@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A simple to-do list for adding, completing, reordering, and deleting tasks."
+    />
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <p class="eyebrow">Make room for what matters</p>
+        <h1>My To-Do List</h1>
+        <p class="subtitle">One step at a time. Add a task and keep your day moving.</p>
+      </header>
+
+      <section class="todo-panel" aria-label="To-do list">
+        <form class="task-form" id="task-form">
+          <label class="visually-hidden" for="task-input">New task</label>
+          <input
+            id="task-input"
+            name="task"
+            type="text"
+            maxlength="160"
+            placeholder="What needs to get done?"
+            autocomplete="off"
+            required
+          />
+          <button class="add-button" type="submit">Add task</button>
+        </form>
+
+        <div class="list-heading">
+          <h2>Tasks</h2>
+          <p id="task-count" aria-live="polite">No tasks yet</p>
+        </div>
+
+        <p class="empty-state" id="empty-state">Your list is clear. Add a task to get started.</p>
+        <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+      </section>
+      <footer class="app-footer">Your list stays in this page while it’s open.</footer>
+    </main>
+  </body>
+</html>

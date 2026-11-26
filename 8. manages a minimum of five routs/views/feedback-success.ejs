@@ -1,0 +1,9 @@
+<%- include("partials/header", { title, activePage }) %>
+<section class="message-card">
+  <span class="success-icon" aria-hidden="true">✓</span>
+  <p class="eyebrow">Feedback received</p>
+  <h1>Thank you, <%= name %>.</h1>
+  <p>Your rating of <strong><%= rating %> out of 5</strong> was received. This demo does not store submissions.</p>
+  <a class="button-link" href="/feedback">Send another response</a>
+</section>
+<%- include("partials/footer") %>

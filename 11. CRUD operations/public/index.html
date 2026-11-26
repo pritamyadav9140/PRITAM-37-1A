@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Manage products stored in MongoDB using an Express REST API."
+    />
+    <title>Mongo Product Desk</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">MONGODB PRODUCT MANAGER</p>
+          <h1>Your products,<br /><span>beautifully organized.</span></h1>
+          <p class="subtitle">A simple workspace to create, browse, edit, and remove products.</p>
+        </div>
+        <div class="header-art" aria-hidden="true">
+          <span class="art-orbit"></span>
+          <span class="art-box art-box--one"></span>
+          <span class="art-box art-box--two"></span>
+          <span class="art-star">✦</span>
+        </div>
+      </header>
+
+      <section class="summary-row" aria-label="Product summary">
+        <div>
+          <p class="eyebrow">CATALOG</p>
+          <h2>All products</h2>
+        </div>
+        <span class="product-count" id="product-count">Loading…</span>
+      </section>
+
+      <div class="workspace">
+        <section class="catalog-panel" aria-label="Product list">
+          <p class="status-message" id="status-message" role="status" aria-live="polite">
+            Connecting to the product database…
+          </p>
+          <div class="product-list" id="product-list" aria-live="polite" aria-busy="true"></div>
+          <p class="empty-state" id="empty-state" hidden>
+            No products yet. Add your first product using the form.
+          </p>
+        </section>
+
+        <aside class="form-panel" aria-label="Product editor">
+          <p class="eyebrow" id="form-eyebrow">ADD TO CATALOG</p>
+          <h2 id="form-title">New product</h2>
+          <p class="form-description">Product details are stored in MongoDB.</p>
+          <form id="product-form">
+            <label for="product-name">Product name</label>
+            <input id="product-name" name="name" type="text" required maxlength="120" placeholder="e.g. Linen Weekend Bag" />
+
+            <label for="product-price">Price (USD)</label>
+            <input id="product-price" name="price" type="number" required min="0" step="0.01" placeholder="0.00" />
+
+            <label for="product-description">Description</label>
+            <textarea id="product-description" name="description" rows="4" required maxlength="1000" placeholder="A short product description"></textarea>
+
+            <div class="form-actions">
+              <button class="primary-button" id="submit-button" type="submit">Add product</button>
+              <button class="cancel-button" id="cancel-button" type="button" hidden>Cancel</button>
+            </div>
+          </form>
+          <p class="storage-note">Your catalog remains saved in MongoDB between server restarts.</p>
+        </aside>
+      </div>
+
+      <footer class="page-footer">
+        REST API: <code>GET · POST · PUT · DELETE /api/products</code>
+      </footer>
+    </main>
+  </body>
+</html>

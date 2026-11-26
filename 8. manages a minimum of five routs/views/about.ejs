@@ -1,0 +1,22 @@
+<%- include("partials/header", { title, activePage }) %>
+<section class="page-intro">
+  <p class="eyebrow">A little about us</p>
+  <h1>Curiosity has a place here.</h1>
+  <p>
+    Campus Routes is a sample learning community built to demonstrate server-rendered pages,
+    navigation, and form submissions with Express and EJS.
+  </p>
+</section>
+<section class="content-card">
+  <h2>Built for exploring</h2>
+  <p>
+    Every page is rendered from an EJS template. The forms send POST requests to the Express
+    server, which validates the submitted values before displaying a response.
+  </p>
+  <p>
+    This demo does not save form submissions to a database. It keeps the example focused on
+    routes, template rendering, and server-side validation.
+  </p>
+  <a class="text-link" href="/programs">Browse the programs <span aria-hidden="true">→</span></a>
+</section>
+<%- include("partials/footer") %>

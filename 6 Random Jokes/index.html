@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Get a random, safe-for-work joke from JokeAPI."
+    />
+    <title>Random Jokes | A Little Laugh</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="page-header">
+        <div class="brand-mark" aria-hidden="true">ha!</div>
+        <p class="eyebrow">A little laugh goes a long way</p>
+        <h1>Need a <span>giggle?</span></h1>
+        <p class="subtitle">Pick a vibe, tap the button, and let a random joke brighten your day.</p>
+      </header>
+
+      <section class="joke-card" aria-label="Random joke">
+        <div class="card-topline">
+          <span class="category-pill" id="joke-category">Ready for a laugh</span>
+          <span class="safe-badge"><span aria-hidden="true">✦</span> Safe mode</span>
+        </div>
+
+        <div class="joke-content" id="joke-content" aria-live="polite" aria-busy="false">
+          <p class="loading-message" id="joke-placeholder">Your next laugh is just a moment away…</p>
+          <p class="joke-line" id="single-joke" hidden></p>
+          <div class="two-part-joke" id="two-part-joke" hidden>
+            <p class="joke-line" id="joke-setup"></p>
+            <p class="joke-line punchline" id="joke-delivery"></p>
+          </div>
+        </div>
+
+        <p class="status-message" id="status" role="status" aria-live="polite">
+          Connecting to the joke machine…
+        </p>
+
+        <div class="joke-actions">
+          <label class="category-control">
+            <span>Choose a category</span>
+            <select id="category-select">
+              <option value="Any">Surprise me</option>
+              <option value="Programming">Programming</option>
+              <option value="Misc">Everyday</option>
+              <option value="Pun">Puns</option>
+              <option value="Spooky">Spooky</option>
+              <option value="Christmas">Christmas</option>
+            </select>
+          </label>
+          <button class="joke-button" id="joke-button" type="button">Tell me another</button>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span aria-hidden="true">☻</span>
+        <p>Fresh jokes, fetched just for you. Powered by JokeAPI.</p>
+      </footer>
+    </main>
+  </body>
+</html>

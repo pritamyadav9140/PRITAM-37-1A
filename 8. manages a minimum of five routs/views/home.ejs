@@ -1,0 +1,53 @@
+<%- include("partials/header", { title, activePage }) %>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">A place to explore what’s next</p>
+    <h1>Make your next move <span>matter.</span></h1>
+    <p class="hero-description">
+      Find a learning path that fits your curiosity. Explore a few of the programs that bring ideas to life.
+    </p>
+    <a class="button-link" href="/programs">Explore programs <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="art-sun"></div>
+    <div class="art-book art-book--back"></div>
+    <div class="art-book art-book--front"></div>
+    <div class="art-orbit"></div>
+    <span class="art-star art-star--one">✦</span>
+    <span class="art-star art-star--two">✦</span>
+    <span class="art-pencil"></span>
+  </div>
+</section>
+
+<section class="section-block" aria-labelledby="featured-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Ideas to get you started</p>
+      <h2 id="featured-heading">Explore a few programs</h2>
+    </div>
+    <a class="text-link" href="/programs">View all programs <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="program-grid">
+    <% programs.forEach((program) => { %>
+      <article class="program-card">
+        <span class="program-number"><%= program.icon %></span>
+        <p class="card-category"><%= program.category %></p>
+        <h3><%= program.name %></h3>
+        <p class="card-description"><%= program.description %></p>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div>
+    <p class="eyebrow">Stay in the loop</p>
+    <h2>A little inspiration in your inbox.</h2>
+  </div>
+  <form class="newsletter-form" action="/newsletter" method="post">
+    <label class="visually-hidden" for="newsletter-email">Email address</label>
+    <input id="newsletter-email" name="email" type="email" placeholder="you@example.com" required maxlength="254" />
+    <button class="button-link" type="submit">Sign me up</button>
+  </form>
+</section>
+<%- include("partials/footer") %>

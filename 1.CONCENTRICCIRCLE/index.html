@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A simple drawing of three concentric circles with radii of 10, 20, and 30 pixels."
+    />
+    <title>Concentric Circles</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="card">
+      <p class="eyebrow">A simple geometry drawing</p>
+      <h1>Concentric circles</h1>
+      <p class="intro">Three circles share the same center, with a different color for each radius.</p>
+
+      <figure class="drawing">
+        <svg
+          class="circles"
+          viewBox="0 0 80 80"
+          role="img"
+          aria-labelledby="circles-title circles-description"
+        >
+          <title id="circles-title">Three concentric circles</title>
+          <desc id="circles-description">
+            An orange circle with radius 30 pixels, a blue circle with radius 20 pixels, and a green
+            circle with radius 10 pixels, all centered at the same point.
+          </desc>
+          <circle class="circle circle--outer" cx="40" cy="40" r="30" />
+          <circle class="circle circle--middle" cx="40" cy="40" r="20" />
+          <circle class="circle circle--inner" cx="40" cy="40" r="10" />
+        </svg>
+        <figcaption>All three circles have the same center.</figcaption>
+      </figure>
+
+      <ul class="legend" aria-label="Circle radii">
+        <li><span class="swatch swatch--inner"></span><span>Radius 10 px</span></li>
+        <li><span class="swatch swatch--middle"></span><span>Radius 20 px</span></li>
+        <li><span class="swatch swatch--outer"></span><span>Radius 30 px</span></li>
+      </ul>
+    </main>
+  </body>
+</html>
